@@ -21,15 +21,16 @@ class productoController
     public function store()
     {
         $nombre = isset($_POST['nombre']) ? trim($_POST['nombre']) : '';
-        $talla = isset($_POST['talla']) ? $_POST['talla'] : '';
+        $categoria_id = isset($_POST['categoria_id']) ? trim($_POST['categoria_id']) : '';
+        $descripcion = isset($_POST['descipcion']) ? $_POST['descripcion'] : '';
         $precio = isset($_POST['precio']) ? $_POST['precio'] : '';
 
-        if ($nombre === '' || !is_numeric($precio) || $precio < 0) {
+        if ($nombre === '' || $categoria_id === ''|| !is_numeric($precio) || $precio < 0) {
             header('Location:?controller=producto&action=create');
             exit;
         }
 
-        $producto = new Producto($nombre, $talla, (float) $precio);
+        $producto = new Producto($nombre, $categoria_id, $descripcion, (float) $precio);
         ProductoDAO::store($producto);
 
         header('Location:?controller=producto');
@@ -43,7 +44,7 @@ class productoController
             exit;
         }
 
-        CamisetaDAO::destroy((int) $_GET['id']);
+        ProductoDAO::destroy((int) $_GET['id']);
         header('Location:?controller=producto');
         exit;
     }
@@ -55,7 +56,7 @@ class productoController
             exit;
         }
 
-        $producto = CamisetaDAO::getById((int) $_GET['id']);
+        $producto = ProductoDAO::getById((int) $_GET['id']);
         if ($producto === null) {
             header('Location:?controller=producto');
             exit;

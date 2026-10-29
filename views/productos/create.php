@@ -8,14 +8,13 @@
     </label>
 
     <label>
-        Talla
-        <select name="talla" required>
-            <option value="XXL">XXL</option>
-            <option value="XL">XL</option>
-            <option value="L">L</option>
-            <option value="M" selected>M</option>
-            <option value="S">S</option>
-        </select>
+        Categoria Id
+        <input type="text" name="categoria_id" id="categoria_id" required maxlength="100">
+    </label>
+
+    <label>
+        Descripcion
+        <input type="text" name="nombre" id="descripcion" required>
     </label>
 
     <label>

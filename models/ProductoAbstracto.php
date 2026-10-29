@@ -7,21 +7,25 @@ abstract class ProductoAbstracto
 
     // Los nombres deben coincidir con las columnas de la tabla (camisetas)
     protected $id;
+    protected $categoria_id;
     protected $nombre;
-    protected $talla;
+    protected $descripcion;
     protected $precio;
 
     /**
      * fetch_object() rellena las propiedades ANTES de llamar al constructor.
      * Por eso no hay que pisarlas con valores vacíos cuando se instancia sin argumentos.
      */
-    public function __construct($nombre = null, $talla = null, $precio = null)
+    public function __construct($nombre = null,$categoria_id = null, $descripcion = null, $precio = null)
     {
         if ($nombre !== null) {
             $this->nombre = $nombre;
         }
-        if ($talla !== null) {
-            $this->talla = $talla;
+        if ($categoria_id !== null) {
+            $this->categoria_id = $categoria_id;
+        }
+        if ($descripcion !== null) {
+            $this->descripcion = $descripcion;
         }
         if ($precio !== null) {
             $this->precio = $precio;
@@ -38,15 +42,25 @@ abstract class ProductoAbstracto
         $this->nombre = $nombre;
         return $this;
     }
-
-    public function getTalla()
+    public function getCategoriaId()
     {
-        return $this->talla;
+        return $this->categoria_id;
     }
 
-    public function setTalla($talla)
+    public function setCategoriaId($categoria_id)
     {
-        $this->talla = $talla;
+        $this->categoria_id = $categoria_id;
+        return $this;
+    }
+
+    public function getDescripcion()
+    {
+        return $this->descripcion;
+    }
+
+    public function setDescripcion($descripcion)
+    {
+        $this->descripcion = $descripcion;
         return $this;
     }
 

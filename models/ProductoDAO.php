@@ -30,7 +30,7 @@ class ProductoDAO
         $stmt->execute();
         $result = $stmt->get_result();
 
-        $producto = $result->fetch_object("Bocadillo");
+        $producto = $result->fetch_object("Producto");
 
         $stmt->close();
         $con->close();
@@ -41,13 +41,14 @@ class ProductoDAO
     public static function store($producto)
     {
         $con = DataBase::connect();
-        $stmt = $con->prepare("INSERT INTO productos (nombre, descripcion, precio) VALUES (?, ?, ?)");
+        $stmt = $con->prepare("INSERT INTO productos (nombre, categoria_id, descripcion, precio) VALUES (?, ?, ?, ?)");
 
         $nombre = $producto->getNombre();
-        $descripcion = $producto->getTalla();
+        $categoria_id = $producto->getCategoriaId();
+        $descripcion = $producto->getDescripcion();
         $precio = $producto->getPrecio();
 
-        $stmt->bind_param("ssd", $nombre, $descripcion, $precio);
+        $stmt->bind_param("sssd", $nombre, $categoria_id,  $descripcion, $precio);
         $stmt->execute();
 
         $stmt->close();
