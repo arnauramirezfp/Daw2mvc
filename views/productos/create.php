@@ -14,7 +14,7 @@
 
     <label>
         Descripcion
-        <input type="text" name="nombre" id="descripcion" required>
+        <input type="text" name="descripcion" id="descripcion" required>
     </label>
 
     <label>

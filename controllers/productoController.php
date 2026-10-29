@@ -22,7 +22,7 @@ class productoController
     {
         $nombre = isset($_POST['nombre']) ? trim($_POST['nombre']) : '';
         $categoria_id = isset($_POST['categoria_id']) ? trim($_POST['categoria_id']) : '';
-        $descripcion = isset($_POST['descipcion']) ? $_POST['descripcion'] : '';
+        $descripcion = isset($_POST['descripcion']) ? $_POST['descripcion'] : '';
         $precio = isset($_POST['precio']) ? $_POST['precio'] : '';
 
         if ($nombre === '' || $categoria_id === ''|| !is_numeric($precio) || $precio < 0) {
