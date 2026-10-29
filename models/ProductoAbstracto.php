@@ -2,10 +2,8 @@
 
 abstract class ProductoAbstracto
 {
-    const TYPE_CAMISETA = 1;
-    const TYPE_PANTALONES = 2;
 
-    // Los nombres deben coincidir con las columnas de la tabla (camisetas)
+    // Los nombres deben coincidir con las columnas de la tabla
     protected $id;
     protected $categoria_id;
     protected $nombre;
