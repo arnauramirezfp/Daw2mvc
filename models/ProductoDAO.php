@@ -1,8 +1,8 @@
 <?php
 include_once("config/dataBase.php");
-include_once("models/Camiseta.php");
+include_once("models/Producto.php");
 
-class BocadilloDAO
+class ProductoDAO
 {
     public static function getAll()
     {
@@ -12,7 +12,7 @@ class BocadilloDAO
         $result = $stmt->get_result();
 
         $productos = [];
-        while ($producto = $result->fetch_object("Bocadillo")) {
+        while ($producto = $result->fetch_object("Producto")) {
             $productos[] = $producto;
         }
 

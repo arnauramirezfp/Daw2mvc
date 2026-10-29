@@ -1,15 +1,13 @@
 <?php
 
-include_once("models/CamisetaDAO.php");
-include_once("models/Camiseta.php");
+include_once("models/ProductoDAO.php");
+include_once("models/Producto.php");
 
 class productoController
 {
-    private const TALLAS_VALIDAS = ['XXL', 'XL', 'L', 'M', 'S'];
-
     public function index()
     {
-        $productos = CamisetaDAO::getAll();
+        $productos = ProductoDAO::getAll();
         $view = "views/productos/listado.php";
         include_once 'views/main.php';
     }
@@ -26,13 +24,13 @@ class productoController
         $talla = isset($_POST['talla']) ? $_POST['talla'] : '';
         $precio = isset($_POST['precio']) ? $_POST['precio'] : '';
 
-        if ($nombre === '' || !in_array($talla, self::TALLAS_VALIDAS, true) || !is_numeric($precio) || $precio < 0) {
+        if ($nombre === '' || !is_numeric($precio) || $precio < 0) {
             header('Location:?controller=producto&action=create');
             exit;
         }
 
-        $producto = new Camiseta($nombre, $talla, (float) $precio);
-        CamisetaDAO::store($producto);
+        $producto = new Producto($nombre, $talla, (float) $precio);
+        ProductoDAO::store($producto);
 
         header('Location:?controller=producto');
         exit;
