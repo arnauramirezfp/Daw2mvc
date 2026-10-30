@@ -7,7 +7,8 @@
 </head>
 <body>
     <div class="logo">
-        header
+        <a href="?controller=producto">Productos</a>
+        <a href="?controller=categoria">Categorias</a>
     </div>
 </body>
 </html>
