@@ -1,0 +1,82 @@
+/* Anthropic Sans */
+@font-face {
+    font-family: 'Anthropic Sans';
+    src: url('../assets/fonts/AnthropicSans.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Anthropic Mono */
+@font-face {
+    font-family: 'Anthropic Mono';
+    src: url('../assets/fonts/AnthropicMono.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Anthropic Serif */
+@font-face {
+    font-family: 'Anthropic Serif';
+    src: url('../assets/fonts/AnthropicSerif.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+#logo-text, h1{
+    font-family: 'Anthropic Serif', serif;
+    font-size: 32px;
+    font-weight: 500;
+    font-style: normal;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+.h1-index{
+    width: 30%;
+    margin: auto;
+    font-family: 'Anthropic Serif', serif;
+    font-size: 80px;
+    text-align: center;
+}
+
+.elemento-menu{
+    color: #B0AEA5;
+    transition: background-color 0.3s ease;
+    font-size: 600;
+}
+
+.elemento-menu:hover {
+    color: #FFFFFF;
+}
+
+.iniciarsesion-menu{
+    background-color: #141413;
+    color: #fff;
+    border: 1px solid #3D3D3A;
+    border-radius: 6px;
+    padding: .5rem .75rem;
+}
+
+
+.iniciarsesion-menu:hover{
+
+
+}
+
+.registrarse-menu{
+    color: #000;
+    background-color: #fff;
+    border-radius: 6px;
+    padding: .5rem .75rem;
+}
+
+
+.registrarse-menu:hover{
+
+}

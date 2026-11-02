@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daw2mvc — Productos</title>
     <style>
-        body { background-color: #141413; color: #FAF9F5 ; font-family: system-ui, sans-serif; margin: 2rem; line-height: 1.5; }
+        body { background-color: #141413; color: #FAF9F5 ; font-family: 'Anthropic Sans', sans-serif;; margin: 2rem; line-height: 1.5; }
         table { border-collapse: collapse; width: 100%; max-width: 640px; }
         th, td { border: 1px solid #ccc; padding: 0.5rem 0.75rem; text-align: left; }
         a { text-decoration: none;color: #FAF9F5;  margin-right: 0.75rem; }

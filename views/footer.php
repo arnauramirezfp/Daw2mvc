@@ -6,6 +6,6 @@
     <title>Document</title>
 </head>
 <body>
-    footer
+    <p>footer</p>
 </body>
 </html>
