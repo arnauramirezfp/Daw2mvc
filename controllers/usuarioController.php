@@ -1,14 +1,14 @@
 <?php
 
-include_once("models/CategoriaDAO.php");
-include_once("models/Categoria.php");
+include_once("models/UsuarioDAO.php");
+include_once("models/Usuario.php");
 
-class categoriaController
+class usuarioController
 {
     public function index()
     {
-        $categorias = CategoriaDAO::getAll();
-        $view = "views/categorias/listado.php";
+        $usuarios = UsuarioDAO::getAll();
+        $view = "views/usuarios/listado.php";
         include_once 'views/main.php';
     }
 

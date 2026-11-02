@@ -13,7 +13,7 @@ class UsuarioDAO
 
         $usuarios = [];
         while ($usuario = $result->fetch_object("Usuario")) {
-            $usuario[] = $usuario;
+            $usuarios[] = $usuario;
         }
 
         $stmt->close();
