@@ -8,9 +8,18 @@
     </label>
 
     <label>
-        Categoria Id
-        <input type="text" name="categoria_id" id="categoria_id" required maxlength="100">
-    </label>
+    Categoría
+    <select name="categoria_id" id="categoria_id" required>
+        <option value="">Selecciona una categoría</option>
+
+        <?php foreach ($categorias as $categoria): ?>
+            <option value="<?= $categoria->getId() ?>">
+                <?= htmlspecialchars($categoria->getNombre()) ?>
+            </option>
+        <?php endforeach; ?>
+
+    </select>
+</label>
 
     <label>
         Descripcion

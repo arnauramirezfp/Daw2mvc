@@ -1,7 +1,8 @@
 <?php
 
-include_once("models/ProductoDAO.php");
 include_once("models/Producto.php");
+include_once("models/ProductoDAO.php");
+include_once("models/CategoriaDAO.php");
 
 class productoController
 {
@@ -14,6 +15,8 @@ class productoController
 
     public function create()
     {
+        $categorias = CategoriaDAO::getAll();
+
         $view = "views/productos/create.php";
         include_once 'views/main.php';
     }

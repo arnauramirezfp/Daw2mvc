@@ -1,4 +1,4 @@
-<h1>Listado de Productos</h1>
+<h1>La carta</h1>
 <p><a href="?controller=producto&action=create">Crear producto</a></p>
 
 <table>
