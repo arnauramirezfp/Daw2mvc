@@ -1,3 +1,31 @@
+h1{
+    text-align: center;
+    font-size: 4rem;
+    margin: 20px 30px;
+}
+
 .producto.oculto {
         display: none;
+}
+
+.filtros-categorias{
+    width: 30%;
+    padding: 10px 0;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    background-color: #262624;
+    border-radius: 16px;
+}
+
+.filtro{
+    background-color: transparent;
+    border: none;
+    color: #fff;
+    padding: 10px;
+}
+
+.activo{
+    background-color: #1A1918;
+    border-radius: 16px;
 }
