@@ -21,7 +21,12 @@ class usuarioController
     public function store()
     {
         $nombre = isset($_POST['nombre']) ? trim($_POST['nombre']) : '';
-        $descripcion = isset($_POST['descripcion']) ? $_POST['descripcion'] : '';
+        $nombre = isset($_POST['email']) ? trim($_POST['email']) : '';
+        $nombre = isset($_POST['password']) ? trim($_POST['password']) : '';
+        $nombre = isset($_POST['telefono']) ? trim($_POST['telefono']) : '';
+        $nombre = isset($_POST['direccion']) ? trim($_POST['direccion']) : '';
+        $nombre = isset($_POST['fecha_nacimiento']) ? trim($_POST['fecha_nacimiento']) : '';
+        $nombre = isset($_POST['rol']) ? trim($_POST['rol']) : '';
 
         if ($nombre === '' || $categoria_id === '') {
             header('Location:?controller=categoria&action=create');

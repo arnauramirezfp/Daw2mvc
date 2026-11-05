@@ -26,7 +26,7 @@
         <div id="menu">
             <a href="?controller=home" class="elemento-menu">Home</a>
             <a href="?controller=usuario" class="elemento-menu">Usuarios</a>
-            <a href="?controller=producto" class="elemento-menu">Productos</a>
+            <a href="?controller=producto" class="elemento-menu">Carta</a>
             <a href="?controller=categoria" class="elemento-menu">Categorias</a>
             <a href="?controller=categoria" class="iniciarsesion-menu">Iniciar Sesión</a>
             <a href="?controller=categoria" class="registrarse-menu">Registrarse</a>
