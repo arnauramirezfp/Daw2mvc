@@ -13,7 +13,19 @@
         form { display: flex; flex-direction: column; gap: 0.75rem; max-width: 320px; }
         label { display: flex; flex-direction: column; gap: 0.25rem; }
         input, select, button { padding: 0.4rem 0.5rem; font: inherit; }
+
+          #container{
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+        }
+        #logo{
+            display: flex;
+            align-items: center;
+        }
     </style>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="shortcut icon" href="../assets/img/logo.webp" type="image/x-icon">
 </head>
 
 <body>

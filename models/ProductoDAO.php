@@ -65,4 +65,26 @@ class ProductoDAO
         $stmt->close();
         $con->close();
     }
+    public static function getAllByCategory($categoria_id, $numero){
+
+        $con = DataBase::connect();
+
+        $stmt = $con->prepare("SELECT * FROM productos WHERE categoria_id = ? AND activo = 1 LIMIT ?");
+        $stmt->bind_param("ii", $categoria_id, $numero);
+
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+
+        $productos = [];
+
+        while ($producto = $result->fetch_object("Producto")) {
+            $productos[] = $producto;
+        }
+
+        $stmt->close();
+        $con->close();
+
+        return $productos;
+    }
 }

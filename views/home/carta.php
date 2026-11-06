@@ -1,34 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carta</title>
-    <link rel="stylesheet" href="../../assets/css/carta.css">
-    <script src="../../assets/js/carta.js"></script>
-</head>
-<body>
-    
-
-
 <h1>La carta</h1>
 
 <div class="filtros-categorias">
-    <button type="button" class="filtro activo" data-filtro="clasicos">Clásicos</button>
-    <button type="button" class="filtro" data-filtro="temporada">De temporada</button>
-    <button type="button" class="filtro" data-filtro="vegetarianos">Vegetarianos</button>
-    <button type="button" class="filtro" data-filtro="combos">Combos</button>
-    <button type="button" class="filtro" data-filtro="grupos">Para grupos</button>
+
+    <a href="?controller=home&action=carta&categoria=clasicos"
+       class="filtro <?= $categoriaSeleccionada === 'clasicos' ? 'activo' : '' ?>">
+        Clásicos
+    </a>
+
+    <a href="?controller=home&action=carta&categoria=temporada"
+       class="filtro <?= $categoriaSeleccionada === 'temporada' ? 'activo' : '' ?>">
+        De temporada
+    </a>
+
+    <a href="?controller=home&action=carta&categoria=vegetarianos"
+       class="filtro <?= $categoriaSeleccionada === 'vegetarianos' ? 'activo' : '' ?>">
+        Vegetarianos
+    </a>
+
+    <a href="?controller=home&action=carta&categoria=combos"
+       class="filtro <?= $categoriaSeleccionada === 'combos' ? 'activo' : '' ?>">
+        Combos
+    </a>
+
+    <a href="?controller=home&action=carta&categoria=grupos"
+       class="filtro <?= $categoriaSeleccionada === 'grupos' ? 'activo' : '' ?>">
+        Para grupos
+    </a>
+
 </div>
 
 <div class="productos">
 
     <?php foreach ($productos as $producto): ?>
 
-        <article class="producto"
-            data-categoria="<?= $producto->getCategoriaId() ?>"
-            style="padding: 20px; margin: 10px; background: #333; color: white;">
-
+        <article class="producto">
             <h3><?= htmlspecialchars($producto->getNombre()) ?></h3>
 
             <p><?= htmlspecialchars($producto->getDescripcion()) ?></p>
@@ -40,6 +45,3 @@
     <?php endforeach; ?>
 
 </div>
-
-</body>
-</html>

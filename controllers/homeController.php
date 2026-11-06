@@ -10,7 +10,7 @@ class homeController
         include_once 'views/main.php';
     }
 
-    public function carta()
+    /*public function carta()
     {
         $productos = ProductoDAO::getAll();
         $categorias = CategoriaDAO::getAll();
@@ -18,4 +18,29 @@ class homeController
         $view = "views/home/carta.php";
         include_once 'views/main.php';
     }
+        */
+    public function carta()
+{
+    $categorias = [
+        'clasicos' => ['id' => 4, 'limite' => 6],
+        'temporada' => ['id' => 7, 'limite' => 4],
+        'vegetarianos' => ['id' => 6, 'limite' => 3],
+        'combos' => ['id' => 8, 'limite' => 4],
+        'grupos' => ['id' => 9, 'limite' => 2]
+    ];
+
+    $categoriaSeleccionada = $_GET['categoria'] ?? 'clasicos';
+
+    if (!isset($categorias[$categoriaSeleccionada])) {
+        $categoriaSeleccionada = 'clasicos';
+    }
+
+    $idCategoria = $categorias[$categoriaSeleccionada]['id'];
+    $limite = $categorias[$categoriaSeleccionada]['limite'];
+
+    $productos = ProductoDAO::getAllByCategory($idCategoria, $limite);
+
+    $view = "views/home/carta.php";
+    include_once 'views/main.php';
+}
 }
