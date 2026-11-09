@@ -1,4 +1,4 @@
-<h1>La carta</h1>
+<h1 id="h1-carta">La carta</h1>
 
 <div class="filtros-categorias">
 
@@ -33,14 +33,16 @@
 
     <?php foreach ($productos as $producto): ?>
 
-        <article class="producto">
-            <h3><?= htmlspecialchars($producto->getNombre()) ?></h3>
+        <a href="?controller=producto&action=show&id=<?= (int) $producto->getId() ?>">
+            <article class="producto">
+                <h3><?= htmlspecialchars($producto->getNombre()) ?></h3>
 
-            <p><?= htmlspecialchars($producto->getDescripcion()) ?></p>
+                <p><?= htmlspecialchars($producto->getDescripcion()) ?></p>
 
-            <p><?= number_format($producto->getPrecio(), 2, ',', '.') ?> €</p>
+                <p><?= number_format($producto->getPrecio(), 2, ',', '.') ?> €</p>
 
-        </article>
+            </article>
+        </a>
 
     <?php endforeach; ?>
 
