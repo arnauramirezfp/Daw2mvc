@@ -30,12 +30,12 @@ class CategoriaDAO
         $stmt->execute();
         $result = $stmt->get_result();
 
-        $producto = $result->fetch_object("Categorias");
+        $categoria = $result->fetch_object("Categoria");
 
         $stmt->close();
         $con->close();
 
-        return $producto ?: null;
+        return $categoria ?: null;
     }
 
     public static function store($categoria)

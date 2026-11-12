@@ -18,49 +18,51 @@ class categoriaController
         include_once 'views/main.php';
     }
 
+    
     public function store()
     {
         $nombre = isset($_POST['nombre']) ? trim($_POST['nombre']) : '';
         $descripcion = isset($_POST['descripcion']) ? $_POST['descripcion'] : '';
 
-        if ($nombre === '' || $categoria_id === '') {
+        if ($nombre === '') {
             header('Location:?controller=categoria&action=create');
             exit;
         }
 
-        $producto = new Categoria($nombre, $descripcion);
+        $categoria = new Categoria($nombre, $descripcion);
         CategoriaDAO::store($categoria);
 
         header('Location:?controller=categoria');
         exit;
     }
 
+
     public function destroy()
     {
         if (!isset($_GET['id']) || !ctype_digit((string) $_GET['id'])) {
-            header('Location:?controller=producto');
+            header('Location:?controller=categoria');
             exit;
         }
 
-        ProductoDAO::destroy((int) $_GET['id']);
-        header('Location:?controller=producto');
+        CategoriaDAO::destroy((int) $_GET['id']);
+        header('Location:?controller=categoria');
         exit;
     }
 
     public function show()
     {
         if (!isset($_GET['id']) || !ctype_digit((string) $_GET['id'])) {
-            header('Location:?controller=producto');
+            header('Location:?controller=categoria');
             exit;
         }
 
-        $producto = ProductoDAO::getById((int) $_GET['id']);
-        if ($producto === null) {
-            header('Location:?controller=producto');
+        $categoria = CategoriaDAO::getById((int) $_GET['id']);
+        if ($categoria === null) {
+            header('Location:?controller=categoria');
             exit;
         }
 
-        $view = "views/productos/show.php";
+        $view = "views/categorias/show.php";
         include_once 'views/main.php';
     }
 }

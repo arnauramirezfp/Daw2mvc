@@ -39,6 +39,7 @@ class homeController
     $limite = $categorias[$categoriaSeleccionada]['limite'];
 
     $productos = ProductoDAO::getAllByCategory($idCategoria, $limite);
+    $todosProductos = ProductoDAO::getAll();
 
     $view = "views/home/carta.php";
     include_once 'views/main.php';

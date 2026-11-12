@@ -47,3 +47,22 @@
     <?php endforeach; ?>
 
 </div>
+
+<h2 id="h2-carta">Todos los productos</h2>
+<div class="todos-productos">
+
+    <?php foreach ($todosProductos as $producto): ?>
+
+        <a href="?controller=producto&action=show&id=<?= (int) $producto->getId() ?>">
+            <article class="producto">
+                <h3><?= htmlspecialchars($producto->getNombre()) ?></h3>
+
+                <p><?= htmlspecialchars($producto->getDescripcion()) ?></p>
+
+                <p><?= number_format($producto->getPrecio(), 2, ',', '.') ?> €</p>
+
+            </article>
+        </a>
+
+    <?php endforeach; ?>
+</div>
