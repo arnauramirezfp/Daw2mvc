@@ -72,7 +72,7 @@ class UsuarioDAO
         $stmt->execute();
         $result = $stmt->get_result();
 
-        $usuario = $result->fetch_object("Usuarios");
+        $usuario = $result->fetch_object("Usuario");
 
         $stmt->close();
         $con->close();
