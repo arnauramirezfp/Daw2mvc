@@ -14,7 +14,7 @@ class usuarioController
 
     public function create()
     {
-        $view = "views/categorias/create.php";
+        $view = "views/usuarios/create.php";
         include_once 'views/main.php';
     }
 
@@ -55,17 +55,17 @@ class usuarioController
     public function show()
     {
         if (!isset($_GET['id']) || !ctype_digit((string) $_GET['id'])) {
-            header('Location:?controller=producto');
+            header('Location:?controller=usuario');
             exit;
         }
 
-        $producto = ProductoDAO::getById((int) $_GET['id']);
-        if ($producto === null) {
-            header('Location:?controller=producto');
+        $usuario = UsuarioDAO::getById((int) $_GET['id']);
+        if ($usuario === null) {
+            header('Location:?controller=usuario');
             exit;
         }
 
-        $view = "views/productos/show.php";
+        $view = "views/usuarios/show.php";
         include_once 'views/main.php';
     }
 }
