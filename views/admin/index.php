@@ -77,18 +77,12 @@
 
 <body>
 
-    <main>
-        <header>
-            <h1>Mis productos</h1>
-            <p>Gestiona y consulta todos tus productos.</p>
-        </header>
+    <div id="productos"></div>
 
-        <section class="productos-container">
-            <div id="productos">
-                <!-- La tabla se genera desde main.js -->
-            </div>
-        </section>
-    </main>
+    <form id="eliminarProducto">
+        <input type="number" placeholder="ID del producto" required>
+        <button type="submit">Eliminar producto</button>
+    </form>
 
 </body>
 </html>

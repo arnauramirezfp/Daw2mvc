@@ -1,10 +1,7 @@
 
-class AdministrarVistas {
+let productos = [];
 
-    constructor() {
-        this.productos = [];
-        this.cargarProductos();
-    }
+class AdministrarVistas {
 
     async cargarProductos() {
         try {
@@ -14,7 +11,12 @@ class AdministrarVistas {
 
             const data = await response.json();
 
-            this.productos = data;
+            productos = data.map(p => new Producto(
+                p.id,
+                p.nombre,
+                p.precio,
+                p.descripcion
+            ));
 
             this.mostrarProductos();
 
@@ -24,6 +26,7 @@ class AdministrarVistas {
     }
 
     mostrarProductos() {
+
         const contenedor = document.querySelector("#productos");
 
         if (!contenedor) {
@@ -35,26 +38,22 @@ class AdministrarVistas {
             <table border="1" cellpadding="10" cellspacing="0">
                 <thead>
                     <tr>
+                        <th>ID</th>
                         <th>Nombre</th>
                         <th>Descripción</th>
                         <th>Precio</th>
-                        <th>Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
         `;
 
-        this.productos.forEach(producto => {
+        productos.forEach(producto => {
             tabla += `
                 <tr>
+                    <td>${producto.id}</td>
                     <td>${producto.nombre}</td>
                     <td>${producto.descripcion}</td>
                     <td>${producto.precio} €</td>
-                    <td>
-                        <button onclick="administrarVistas.eliminar(${producto.id})">
-                            Eliminar
-                        </button>
-                    </td>
                 </tr>
             `;
         });
@@ -67,48 +66,57 @@ class AdministrarVistas {
         contenedor.innerHTML = tabla;
     }
 
-    async eliminar(id) {
-        try {
-            const response = await fetch(
-                `http://localhost:8000/?controller=home&action=api&funcion=eliminar&id=${id}`,
-                {
-                    method: "DELETE"
-                }
-            );
-
-            if (!response.ok) {
-                throw new Error("Error al eliminar el producto");
-            }
-
-            this.productos = this.productos.filter(
-                producto => producto.id != id
-            );
-
-            this.mostrarProductos();
-
-        } catch (error) {
-            console.error("Error al eliminar:", error);
-        }
-    }
-
-    editar(id) {
-        const producto = this.productos.find(
-            producto => producto.id == id
-        );
-
-        if (!producto) {
-            console.error("Producto no encontrado");
-            return;
-        }
-
-        console.log("Producto a editar:", producto);
-
-        // Aquí puedes abrir un formulario de edición.
-    }
-
     getProductos() {
-        return this.productos;
+        return productos;
     }
 }
 
+
+// Crear instancia
 const administrarVistas = new AdministrarVistas();
+
+administrarVistas.cargarProductos();
+
+
+// Formulario para eliminar productos
+const formularioEliminarProducto = document.querySelector("#eliminarProducto");
+
+formularioEliminarProducto.addEventListener("submit", (e) => {
+
+    e.preventDefault();
+
+    const id = formularioEliminarProducto.querySelector("input").value;
+
+    const producto = productos.find(p => p.id == id);
+
+    if (producto) {
+        producto.eliminar();
+    } else {
+        console.log("No se ha encontrado el producto");
+    }
+
+});
+
+
+class Producto {
+
+    constructor(id, nombre, precio, descripcion) {
+        this.id = id;
+        this.nombre = nombre;
+        this.precio = precio;
+        this.descripcion = descripcion;
+    }
+
+    eliminar() {
+        fetch("http://localhost:8000/?controller=home&action=api&funcion=eliminar", {
+            method: "DELETE",
+            body: JSON.stringify(this.id)
+        })
+        .then(r => r.json())
+        .then(r => console.log(r));
+    }
+
+    editar() {
+
+    }
+}
