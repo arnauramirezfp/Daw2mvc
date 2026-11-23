@@ -9,28 +9,19 @@ class adminController
         $view = "views/admin/index.php";
         include_once 'views/main.php';
     }
-
-    /*public function carta()
-    {
-        $productos = ProductoDAO::getAll();
-        $categorias = CategoriaDAO::getAll();
-
-        $view = "views/home/carta.php";
-        include_once 'views/main.php';
-    }
-        */
     
     public function api(){
         $metodo = $_SERVER["REQUEST_METHOD"];
         if($metodo == "GET"){
             if($_GET['funcion'] == "todos"){
                 $productos = ProductoDAO::getAllJson();
+                echo json_encode($productos);
 
             }else if($_GET['funcion'] == "ordenMayorMenor"){
                 //Devuelvo todos los productos en orden de mayor a menor
             }
-        }else if($metodo == "POST"){
-
+        }else if($metodo == "DELETE"){
+            $datos = json_decode(file_get_contents('php://input'),true);
         }
         echo json_encode("hola");
     }
