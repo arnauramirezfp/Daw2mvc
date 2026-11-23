@@ -72,7 +72,7 @@ class UsuarioDAO
         $stmt->execute();
         $result = $stmt->get_result();
 
-        $usuario = $result->fetch_object("Usuarios");
+        $usuario = $result->fetch_object("Usuario");
 
         $stmt->close();
         $con->close();
@@ -88,7 +88,7 @@ class UsuarioDAO
         $stmt->execute();
         $result = $stmt->get_result();
 
-        $usuario = $result->fetch_object("Usuarios");
+        $usuario = $result->fetch_object("Usuario");
 
         $stmt->close();
         $con->close();
@@ -99,7 +99,7 @@ class UsuarioDAO
     public static function store($usuario)
     {
         $con = DataBase::connect();
-        $stmt = $con->prepare("INSERT INTO usuarios (nombre, email, `password`, telefono, direccion, fecha_nacimiento, rol) VALUES ( ?, ?)");
+        $stmt = $con->prepare("INSERT INTO usuarios (nombre, email, `password`, telefono, direccion, fecha_nacimiento, rol) VALUES ( ?, ?, ?, ?, ?, ?, ? );
 
         $nombre = $usuario->getNombre();
         $email = $usuario->getEmail();

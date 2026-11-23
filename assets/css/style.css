@@ -1,25 +1,19 @@
-/* Anthropic Sans */
 @font-face {
     font-family: 'Anthropic Sans';
-    src: url('../assets/fonts/AnthropicSans.woff2') format('woff2');
+    src: url('/assets/fonts/AnthropicSans.woff2') format('woff2');
     font-weight: 400;
-    font-style: normal;
 }
 
-/* Anthropic Mono */
 @font-face {
     font-family: 'Anthropic Mono';
-    src: url('../assets/fonts/AnthropicMono.woff2') format('woff2');
+    src: url('/assets/fonts/AnthropicMono.woff2') format('woff2');
     font-weight: 400;
-    font-style: normal;
 }
 
-/* Anthropic Serif */
 @font-face {
     font-family: 'Anthropic Serif';
-    src: url('../assets/fonts/AnthropicSerif.woff2') format('woff2');
+    src: url('/assets/fonts/AnthropicSerif.woff2') format('woff2');
     font-weight: 500;
-    font-style: normal;
 }
 
 *{
@@ -61,12 +55,13 @@
     border: 1px solid #3D3D3A;
     border-radius: 6px;
     padding: .5rem .75rem;
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 
-.iniciarsesion-menu:hover{
-
-
+.iniciarsesion-menu:hover
+.registrarse-menu:hover{
+    transform: scale(1.05);
 }
 
 .registrarse-menu{
@@ -74,6 +69,7 @@
     background-color: #fff;
     border-radius: 6px;
     padding: .5rem .75rem;
+    transition: transform 200ms ease;
 }
 
 

@@ -29,7 +29,7 @@ class Usuario{
             $this->telefono = $telefono;
         }
         if ($direccion !== null) {
-            $this->direccion = $nombre;
+            $this->direccion = $direccion;
         }
         if ($fecha_nacimiento !== null) {
             $this->fecha_nacimiento = $fecha_nacimiento;

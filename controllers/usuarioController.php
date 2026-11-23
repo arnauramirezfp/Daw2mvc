@@ -21,22 +21,22 @@ class usuarioController
     public function store()
     {
         $nombre = isset($_POST['nombre']) ? trim($_POST['nombre']) : '';
-        $nombre = isset($_POST['email']) ? trim($_POST['email']) : '';
-        $nombre = isset($_POST['password']) ? trim($_POST['password']) : '';
-        $nombre = isset($_POST['telefono']) ? trim($_POST['telefono']) : '';
-        $nombre = isset($_POST['direccion']) ? trim($_POST['direccion']) : '';
-        $nombre = isset($_POST['fecha_nacimiento']) ? trim($_POST['fecha_nacimiento']) : '';
-        $nombre = isset($_POST['rol']) ? trim($_POST['rol']) : '';
+        $email = isset($_POST['email']) ? trim($_POST['email']) : '';
+        $password = isset($_POST['password']) ? trim($_POST['password']) : '';
+        $telefono = isset($_POST['telefono']) ? trim($_POST['telefono']) : '';
+        $direccion = isset($_POST['direccion']) ? trim($_POST['direccion']) : '';
+        $fechaNacimiento = isset($_POST['fecha_nacimiento']) ? trim($_POST['fecha_nacimiento']) : '';
+        $rol = isset($_POST['rol']) ? trim($_POST['rol']) : '';
 
-        if ($nombre === '' || $categoria_id === '') {
-            header('Location:?controller=categoria&action=create');
+        if ($nombre === '' || $email === '' || $password === '' || $telefono === '' || $direccion === '' || $fechaNacimiento === '' || $rol === '') {
+            header('Location:?controller=usuario&action=create');
             exit;
         }
 
-        $producto = new Categoria($nombre, $descripcion);
-        CategoriaDAO::store($categoria);
+        $usuario = new Usuario($nombre, $email, $password, $telefono, $direccion, $fechaNacimiento, $rol);
+        UsuarioDAO::store($usuario);
 
-        header('Location:?controller=categoria');
+        header('Location:?controller=usuario');
         exit;
     }
 

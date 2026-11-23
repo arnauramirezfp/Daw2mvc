@@ -21,6 +21,23 @@ class ProductoDAO
 
         return $productos;
     }
+    public static function getAllJson()
+    {
+        $con = DataBase::connect();
+        $stmt = $con->prepare("SELECT * FROM productos");
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        $productos = [];
+        while ($producto = $result->fetch_assoc()) {
+            $productos[] = $producto;
+        }
+
+        $stmt->close();
+        $con->close();
+
+        return $productos;
+    }
 
     public static function getById($id)
     {
