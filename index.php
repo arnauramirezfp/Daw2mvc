@@ -1,5 +1,12 @@
 <?php
 include_once("config/parameters.php");
+include_once("helpers/Auth.php");
+
+session_set_cookie_params([
+    'httponly' => true,
+    'samesite' => 'Lax',
+]);
+session_start();
 
 function showError($code, $message)
 {
