@@ -61,11 +61,11 @@ class ProductoDAO
         $stmt = $con->prepare("INSERT INTO productos (nombre, categoria_id, descripcion, precio) VALUES (?, ?, ?, ?)");
 
         $nombre = $producto->getNombre();
-        $categoria_id = $producto->getCategoriaId();
+        $categoria_id = (int) $producto->getCategoriaId();
         $descripcion = $producto->getDescripcion();
         $precio = $producto->getPrecio();
 
-        $stmt->bind_param("sssd", $nombre, $categoria_id,  $descripcion, $precio);
+        $stmt->bind_param("sisd", $nombre, $categoria_id, $descripcion, $precio);
         $stmt->execute();
 
         $stmt->close();

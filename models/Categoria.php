@@ -3,9 +3,10 @@
 class Categoria
 {
 
-    // Los nombres deben coincidir con las columnas de la tabla (camisetas)
+    protected $id;
     protected $nombre;
     protected $descripcion;
+    protected $activa; // 1 = visible
 
     /**
      * fetch_object() rellena las propiedades ANTES de llamar al constructor.
@@ -49,6 +50,17 @@ class Categoria
     public function setId($id)
     {
         $this->id = $id;
+        return $this;
+    }
+
+    public function getActiva()
+    {
+        return $this->activa;
+    }
+
+    public function setActiva($activa)
+    {
+        $this->activa = $activa;
         return $this;
     }
 }

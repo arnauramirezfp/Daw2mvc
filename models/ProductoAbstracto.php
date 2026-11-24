@@ -3,12 +3,13 @@
 abstract class ProductoAbstracto
 {
 
-    // Los nombres deben coincidir con las columnas de la tabla
     protected $id;
     protected $categoria_id;
     protected $nombre;
     protected $descripcion;
     protected $precio;
+    protected $imagen;
+    protected $activo;
 
     /**
      * fetch_object() rellena las propiedades ANTES de llamar al constructor.
@@ -81,6 +82,28 @@ abstract class ProductoAbstracto
     public function setId($id)
     {
         $this->id = $id;
+        return $this;
+    }
+
+    public function getActivo()
+    {
+        return $this->activo;
+    }
+
+    public function setActivo($activo)
+    {
+        $this->activo = $activo;
+        return $this;
+    }
+
+    public function getImagen()
+    {
+        return $this->imagen;
+    }
+
+    public function setImagen($imagen)
+    {
+        $this->imagen = $imagen;
         return $this;
     }
 }

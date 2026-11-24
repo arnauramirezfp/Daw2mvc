@@ -35,7 +35,12 @@ class UsuarioDAO
         $stmt->close();
         $con->close();
 
-        if ($usuario && password_verify($password, $usuario->getPassword())) {
+        if ($usuario === null || $usuario === false) {
+            password_verify($password, '$2y$10$FnJfoZXmtLxkgh3pK8hWKuxizRH1zEzPgESJfSauVsMMosZ6YR1NG');
+            return null;
+        }
+
+        if (password_verify($password, $usuario->getPassword())) {
             return $usuario;
         }
 
@@ -99,7 +104,7 @@ class UsuarioDAO
     public static function store($usuario)
     {
         $con = DataBase::connect();
-        $stmt = $con->prepare("INSERT INTO usuarios (nombre, email, `password`, telefono, direccion, fecha_nacimiento, rol) VALUES ( ?, ?, ?, ?, ?, ?, ? );
+        $stmt = $con->prepare("INSERT INTO usuarios (nombre, email, `password`, telefono, direccion, fecha_nacimiento, rol) VALUES (?, ?, ?, ?, ?, ?, ?)");
 
         $nombre = $usuario->getNombre();
         $email = $usuario->getEmail();
@@ -109,12 +114,22 @@ class UsuarioDAO
         $fecha_nacimiento = $usuario->getFechaNacimiento();
         $rol = $usuario->getRol();
 
+        $stmt->bind_param("sssssss", $nombre, $email, $password, $telefono, $direccion, $fecha_nacimiento, $rol);
 
-        $stmt->bind_param("sssssss", $nombre, $email, $password, $telefono, $direccion, $fecha_nacimiento, $rol);        
-        $stmt->execute();
+        try {
+            $stmt->execute();
+            $id = $con->insert_id;
+        } finally {
+            $stmt->close();
+            $con->close();
+        }
 
-        $stmt->close();
-        $con->close();
+        return $id;
+    }
+
+    public static function emailExiste($email)
+    {
+        return self::getByEmail($email) !== null;
     }
 
     public static function destroy($id)
