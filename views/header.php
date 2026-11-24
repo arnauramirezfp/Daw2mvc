@@ -1,7 +1,7 @@
 <div id="container">
     <a href="?controller=home">
         <div id="logo">
-            <img src="../assets/img/logo.webp" alt="logo" width="6%" height="6%">
+            <img src="../assets/img/logo.svg" alt="logo" width="6%" height="6%">
             <img src="../assets/img/claudeats.svg" alt="texto del logo" width="20%">
         </div>
     </a>
