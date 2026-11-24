@@ -110,7 +110,8 @@ class UsuarioDAO
         $rol = $usuario->getRol();
 
 
-        $stmt->bind_param("sssssss", $nombre, $email, $password, $telefono, $direccion, $fecha_nacimiento, $rol);        $stmt->execute();
+        $stmt->bind_param("sssssss", $nombre, $email, $password, $telefono, $direccion, $fecha_nacimiento, $rol);        
+        $stmt->execute();
 
         $stmt->close();
         $con->close();
