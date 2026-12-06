@@ -1,7 +1,9 @@
 <?php
 include_once("config/parameters.php");
 include_once("helpers/Auth.php");
+include_once("helpers/Carrito.php");
 
+// Sesión PHP: cookie solo accesible por HTTP (no JS) y no enviada en peticiones cross-site
 session_set_cookie_params([
     'httponly' => true,
     'samesite' => 'Lax',
@@ -49,7 +51,10 @@ if (!is_callable([$controller, $action])) {
 }
 
 if (isset($_GET['action']) && $action == "api") {
-    header("Access-Control-Allow-Origin: *");
+    // CORS abierto solo para el catálogo público; la API de administración es de mismo origen
+    if ($controllerParam !== "admin") {
+        header("Access-Control-Allow-Origin: *");
+    }
     header("Content-Type: application/json; charset=utf-8");
 }
 

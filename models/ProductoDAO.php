@@ -21,6 +21,25 @@ class ProductoDAO
 
         return $productos;
     }
+    /** Solo los productos visibles en la carta. */
+    public static function getAllActivos()
+    {
+        $con = DataBase::connect();
+        $stmt = $con->prepare("SELECT * FROM productos WHERE activo = 1 ORDER BY id");
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        $productos = [];
+        while ($producto = $result->fetch_object("Producto")) {
+            $productos[] = $producto;
+        }
+
+        $stmt->close();
+        $con->close();
+
+        return $productos;
+    }
+
     public static function getAllJson()
     {
         $con = DataBase::connect();

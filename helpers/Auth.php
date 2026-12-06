@@ -1,11 +1,19 @@
 <?php
 
+/**
+ * Gestión de la sesión del usuario (autenticación y permisos).
+ * Todo el acceso a $_SESSION de usuario pasa por aquí.
+ *
+ * En la sesión solo se guardan los datos necesarios; NUNCA el hash de la contraseña.
+ */
 class Auth
 {
     private const KEY = 'usuario';
 
-    public function login(Usuario $usuario)
+    /** Guarda al usuario en sesión tras un login correcto. */
+    public static function login(Usuario $usuario)
     {
+        // Evita la fijación de sesión: nuevo id de sesión al autenticarse
         session_regenerate_id(true);
 
         $_SESSION[self::KEY] = [
@@ -16,7 +24,8 @@ class Auth
         ];
     }
 
-    public function logout()
+    /** Cierra la sesión y la destruye por completo (datos + cookie). */
+    public static function logout()
     {
         $_SESSION = [];
 
@@ -35,30 +44,32 @@ class Auth
         session_destroy();
     }
 
-    public function check()
+    public static function check()
     {
         return isset($_SESSION[self::KEY]['id']);
     }
 
-    public function user()
+    public static function user()
     {
         return self::check() ? $_SESSION[self::KEY] : null;
     }
 
-    public function id()
+    public static function id()
     {
         return self::check() ? (int) $_SESSION[self::KEY]['id'] : null;
     }
 
-    public function isAdmin()
+    public static function isAdmin()
     {
         return self::check() && $_SESSION[self::KEY]['rol'] === 'admin';
     }
 
-    public function requireLogin($mensaje = 'Debes iniciar sesión para continuar.', $volverA = null)
+    /** Exige sesión iniciada; si no, manda al login y recuerda a dónde volver. */
+    public static function requireLogin($mensaje = 'Debes iniciar sesión para continuar.', $volverA = null)
     {
         if (!self::check()) {
             self::flash($mensaje, 'error');
+            // Tras el login se vuelve a la página pedida (solo si era GET; un POST no se puede repetir)
             if ($volverA === null) {
                 $volverA = ($_SERVER['REQUEST_METHOD'] === 'GET') ? ($_SERVER['QUERY_STRING'] ?? '') : '';
             }
@@ -68,7 +79,8 @@ class Auth
         }
     }
 
-    public function requireAdmin()
+    /** Exige rol administrador. */
+    public static function requireAdmin()
     {
         self::requireLogin();
         if (!self::isAdmin()) {
@@ -76,12 +88,13 @@ class Auth
         }
     }
 
-    public function flash($mensaje, $tipo = 'info')
+    /** Mensajes de un solo uso (se muestran en la siguiente página y desaparecen). */
+    public static function flash($mensaje, $tipo = 'info')
     {
         $_SESSION['flash'][] = ['mensaje' => $mensaje, 'tipo' => $tipo];
     }
 
-    public function pullFlash()
+    public static function pullFlash()
     {
         $mensajes = $_SESSION['flash'] ?? [];
         unset($_SESSION['flash']);

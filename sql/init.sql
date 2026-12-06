@@ -3,6 +3,16 @@
 -- MySQL 8.0.16 o superior
 -- =====================================================
 
+-- Uso:  mysql -u root -p < sql/init.sql   (o importar desde phpMyAdmin)
+-- Las tablas usan IF NOT EXISTS: se puede ejecutar varias veces sin borrar datos.
+-- =====================================================
+
+CREATE DATABASE IF NOT EXISTS daw2mvc
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE daw2mvc;
+
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -287,3 +297,53 @@ CREATE TABLE IF NOT EXISTS pedido_detalle_ingrediente (
 ) ENGINE=InnoDB
   DEFAULT CHARSET=utf8mb4
   COLLATE=utf8mb4_unicode_ci;
+
+
+-- =====================================================
+-- DATOS DE EJEMPLO (INSERT IGNORE: no pisan datos existentes)
+-- =====================================================
+
+-- Los ids de categoría coinciden con los de homeController::carta()
+INSERT IGNORE INTO categorias (id, nombre, descripcion) VALUES
+    (4, 'Clásicos',     'Los bocadillos de siempre'),
+    (6, 'Vegetarianos', 'Sin carne ni pescado'),
+    (7, 'De temporada', 'Solo mientras duren los ingredientes'),
+    (8, 'Combos',       'Bocadillo + bebida + complemento'),
+    (9, 'Para grupos',  'Bandejas para compartir');
+
+INSERT IGNORE INTO productos (id, categoria_id, nombre, descripcion, precio) VALUES
+    (1, 4, 'Bocadillo de tortilla',    'Tortilla de patatas con tomate y aceite de oliva', 4.50),
+    (2, 4, 'Bocadillo de jamón',       'Jamón serrano, tomate y aceite de oliva',          5.20),
+    (3, 4, 'Bocadillo de lomo',        'Lomo a la plancha con queso y pimiento',           5.80),
+    (4, 6, 'Bocadillo vegetal',        'Lechuga, tomate, huevo duro y espárragos',         4.90),
+    (5, 6, 'Bocadillo de hummus',      'Hummus, verduras asadas y rúcula',                 5.40),
+    (6, 7, 'Bocadillo de calçots',     'Calçots, romesco y queso fresco',                  6.50),
+    (7, 8, 'Combo clásico',            'Bocadillo clásico + bebida + patatas',             7.90),
+    (8, 9, 'Bandeja de 10 bocadillos', 'Surtido de mini bocadillos para compartir',       28.00);
+
+INSERT IGNORE INTO ingredientes (id, nombre, precio_extra) VALUES
+    (1, 'Tomate', 0.00), (2, 'Lechuga', 0.00), (3, 'Queso', 0.80), (4, 'Jamón', 1.20),
+    (5, 'Huevo', 0.70), (6, 'Bacon', 1.00), (7, 'Pimiento', 0.50), (8, 'Cebolla', 0.30);
+
+INSERT IGNORE INTO producto_ingrediente (producto_id, ingrediente_id) VALUES
+    (1, 1), (1, 5), (2, 4), (2, 1), (3, 3), (3, 7), (4, 2), (4, 1), (4, 5), (5, 2), (5, 7);
+
+-- Administrador de desarrollo: admin@claudeats.com / Admin1234 (cambiar en producción)
+INSERT IGNORE INTO usuarios (nombre, email, password, telefono, direccion, fecha_nacimiento, rol) VALUES
+    ('Administrador', 'admin@claudeats.com', '$2y$10$M2cRVKuOnY57DXebNrXOk.J4zTLKy55mTVH41J2KibpyNwpK2Pxam', '600000000', 'Calle Falsa 123, Barcelona', '1990-01-01', 'admin');
+
+-- Ofertas de ejemplo. Tipos: descuento (valor = %), 2x1, combo (valor = precio del combo), codigo (valor = %)
+INSERT IGNORE INTO ofertas (id, nombre, descripcion, tipo, valor, codigo, fecha_inicio, fecha_fin, activa) VALUES
+    (1, 'Clásicos -20%',               '20% de descuento en todos los bocadillos clásicos',            'descuento', 20.00, NULL,          '2026-01-01 00:00:00', '2027-12-31 23:59:59', 1),
+    (2, '2x1 en el bocadillo vegetal', 'Llévate dos y paga uno: la unidad más barata de cada pareja es gratis', '2x1',   NULL,  NULL,          '2026-01-01 00:00:00', '2027-12-31 23:59:59', 1),
+    (3, 'Combo tortilla + vegetal',    'Tortilla y vegetal juntos por solo 8,00 €',                     'combo',      8.00, NULL,          '2026-01-01 00:00:00', '2027-12-31 23:59:59', 1),
+    (4, 'Código BIENVENIDA10',         '10% de descuento en todo el pedido con el código BIENVENIDA10', 'codigo',    10.00, 'BIENVENIDA10', '2026-01-01 00:00:00', NULL,                  1),
+    (5, 'Rebajas de verano',           '50% en el combo clásico (ya caducada)',                         'descuento', 50.00, NULL,          '2026-06-01 00:00:00', '2026-08-31 23:59:59', 1),
+    (6, 'Especial San Valentín',       '15% en bocadillos de temporada (empieza en 2027)',              'descuento', 15.00, NULL,          '2027-02-01 00:00:00', '2027-02-28 23:59:59', 1);
+
+INSERT IGNORE INTO oferta_producto (oferta_id, producto_id) VALUES
+    (1, 1), (1, 2), (1, 3),
+    (2, 4),
+    (3, 1), (3, 4),
+    (5, 7),
+    (6, 6);

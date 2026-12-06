@@ -1,38 +1,26 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Claudeats</title>
-    <meta charset="UTF-8">
-    <style>
-        body { background-color: #141413; color: #FAF9F5 ; font-family: 'Anthropic Sans', sans-serif;; margin: 2rem; line-height: 1.5; }
-        table { border-collapse: collapse; width: 100%; max-width: 640px; }
-        th, td { border: 1px solid #ccc; padding: 0.5rem 0.75rem; text-align: left; }
-        a { text-decoration: none;color: #FAF9F5;  margin-right: 0.75rem; }
-        form { display: flex; flex-direction: column; gap: 0.75rem; max-width: 320px; }
-        label { display: flex; flex-direction: column; gap: 0.25rem; }
-        input, select, button { padding: 0.4rem 0.5rem; font: inherit; }
-
-          #container{
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-        }
-        #logo{
-            display: flex;
-            align-items: center;
-        }
-    </style>
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="shortcut icon" href="../assets/img/logo.webp" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="shortcut icon" href="/assets/img/logo.webp" type="image/x-icon">
 </head>
 
-<body>
+<body class="d-flex flex-column min-vh-100">
     <?php include_once 'header.php'; ?>
-    <?php include_once $view; ?>
+
+    <?php // Las vistas a pantalla completa (home) ponen $fullWidth = true ?>
+    <main class="flex-grow-1 <?= empty($fullWidth) ? 'container py-4' : '' ?>">
+        <?php include_once $view; ?>
+    </main>
+
     <?php include_once 'footer.php'; ?>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>

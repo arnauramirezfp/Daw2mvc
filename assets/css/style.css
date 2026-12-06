@@ -138,3 +138,81 @@
     color: #fff;
     height: 70%;
 }
+
+/* =========================================================
+   Bootstrap 5 · tema Claudeats (se carga antes que este archivo)
+   ========================================================= */
+:root,
+[data-bs-theme="dark"] {
+    --bs-body-bg: #141413;
+    --bs-body-color: #FAF9F5;
+    --bs-body-font-family: 'Anthropic Sans', system-ui, sans-serif;
+    --bs-secondary-color: #B0AEA5;
+    --bs-border-color: #3D3D3A;
+    --bs-tertiary-bg: #1F1E1D;
+    --bs-link-color: #D97757;
+    --bs-link-hover-color: #C56849;
+    --cl-surface: #1F1E1D;
+    --cl-surface-2: #262624;
+    --cl-accent: #D97757;
+    --cl-accent-hover: #C56849;
+}
+
+.cl-navbar { background-color: rgba(20, 20, 19, .92); border-bottom: 1px solid var(--bs-border-color); backdrop-filter: blur(6px); }
+.cl-navbar .nav-link { color: #B0AEA5; }
+.cl-navbar .nav-link:hover, .cl-navbar .nav-link:focus { color: #FFFFFF; }
+.cl-badge { background-color: var(--cl-accent); color: #141413; }
+.cl-footer { background-color: var(--cl-surface); border-top: 1px solid var(--bs-border-color); }
+.cl-link { color: #B0AEA5; text-decoration: none; display: inline-block; padding: .15rem 0; }
+.cl-link:hover { color: #FFFFFF; }
+
+.btn-primary {
+    --bs-btn-bg: var(--cl-accent); --bs-btn-border-color: var(--cl-accent); --bs-btn-color: #141413;
+    --bs-btn-hover-bg: var(--cl-accent-hover); --bs-btn-hover-border-color: var(--cl-accent-hover); --bs-btn-hover-color: #141413;
+    --bs-btn-active-bg: var(--cl-accent-hover); --bs-btn-active-border-color: var(--cl-accent-hover); --bs-btn-active-color: #141413;
+    --bs-btn-disabled-bg: var(--cl-accent); --bs-btn-disabled-border-color: var(--cl-accent);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--cl-accent); --bs-btn-border-color: var(--cl-accent);
+    --bs-btn-hover-bg: var(--cl-accent); --bs-btn-hover-border-color: var(--cl-accent); --bs-btn-hover-color: #141413;
+    --bs-btn-active-bg: var(--cl-accent-hover); --bs-btn-active-border-color: var(--cl-accent-hover); --bs-btn-active-color: #141413;
+}
+.form-control, .form-select { background-color: var(--cl-surface); border-color: var(--bs-border-color); }
+.form-control:focus, .form-select:focus { background-color: var(--cl-surface); border-color: var(--cl-accent); box-shadow: 0 0 0 .2rem rgba(217, 119, 87, .25); }
+.form-check-input:checked { background-color: var(--cl-accent); border-color: var(--cl-accent); }
+.card.cl-card, .cl-card { background-color: var(--cl-surface); border: 1px solid #30302E; border-radius: 16px; }
+.table { --bs-table-bg: transparent; }
+
+/* Los h1/h2 de arriba fijan 32px: en Bootstrap los títulos deben poder escalar */
+main h1 { font-size: calc(1.6rem + 1vw); line-height: 1.15; }
+main h2 { font-size: calc(1.2rem + .6vw); line-height: 1.2; }
+
+/* =========================================================
+   Home y carta (secciones, hero, tarjetas)
+   ========================================================= */
+.cl-hero { background: radial-gradient(ellipse at 50% 0%, #2a211d 0%, #141413 70%); }
+.cl-hero-title {
+    font-family: 'Anthropic Serif', serif;
+    font-size: clamp(2.4rem, 8vw, 5rem);   /* escala con la pantalla: 38px en móvil, 80px en escritorio */
+    line-height: 1.05;
+    max-width: 14ch;
+}
+.cl-section-alt { background-color: #181817; }
+.cl-paso {
+    width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background-color: var(--cl-accent); color: #141413; font-weight: 700;
+}
+.cl-producto { transition: border-color .2s ease, transform .2s ease; }
+.cl-producto:hover { border-color: var(--cl-accent); transform: translateY(-2px); }
+a.cl-card:hover { border-color: var(--cl-accent); }
+
+/* Pestañas de categorías con el acento de Claudeats (Bootstrap las pinta de azul por defecto) */
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--cl-accent);
+    --bs-nav-pills-link-active-color: #141413;
+    --bs-nav-link-color: #B0AEA5;
+    --bs-nav-link-hover-color: #FFFFFF;
+}
+/* Títulos de la carta: tamaño que escala con la pantalla */
+#h1-carta, #h2-carta { font-size: clamp(1.8rem, 6vw, 3rem); text-align: center; margin: clamp(1.5rem, 6vw, 4rem) 0; }
